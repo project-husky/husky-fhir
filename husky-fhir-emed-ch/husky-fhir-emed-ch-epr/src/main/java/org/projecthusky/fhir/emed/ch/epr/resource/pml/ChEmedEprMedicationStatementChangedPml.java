@@ -7,7 +7,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 import org.hl7.fhir.r4.model.Identifier;
 import org.hl7.fhir.r4.model.MedicationStatement;
 import org.hl7.fhir.r4.model.Reference;
-import org.projecthusky.common.utils.datatypes.Uuids;
+import org.projecthusky.fhir.core.ch.util.datatypes.Uuids;
 import org.projecthusky.fhir.emed.ch.epr.resource.ChEmedEprDocumentAuthorable;
 import org.projecthusky.fhir.emed.ch.epr.resource.extension.ChEmedExtPharmaceuticalAdvice;
 import org.projecthusky.fhir.emed.ch.epr.resource.padv.ChEmedEprMedicationStatementChanged;

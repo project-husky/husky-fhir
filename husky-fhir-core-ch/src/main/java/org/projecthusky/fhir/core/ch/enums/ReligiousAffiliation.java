@@ -81,17 +81,11 @@ public enum ReligiousAffiliation {
      * @return the display name in the desired language.
      */
     @NonNull
-    public String getDisplayName(@Nullable final String languageCode) {
+    public String getDisplayName(@Nullable final LanguageCode languageCode) {
         if (languageCode == null) {
             return this.displayNames[0];
         }
-        return switch (languageCode) {
-            case "ENGLISH" -> this.displayNames[1];
-            case "GERMAN" -> this.displayNames[2];
-            case "FRENCH" -> this.displayNames[3];
-            case "ITALIAN" -> this.displayNames[4];
-            default -> "TOTRANSLATE";
-        };
+        return LanguageCode.getDisplayNameForLanguageCode(languageCode, displayNames);
     }
 
     public @NonNull String getValueSetId() {

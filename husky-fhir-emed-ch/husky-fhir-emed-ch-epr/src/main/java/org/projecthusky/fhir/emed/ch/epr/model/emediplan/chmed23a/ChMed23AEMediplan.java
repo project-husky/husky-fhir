@@ -7,7 +7,7 @@ import lombok.EqualsAndHashCode;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.hl7.fhir.r4.model.OperationOutcome;
-import org.projecthusky.common.utils.datatypes.Gln;
+import org.projecthusky.fhir.core.ch.util.datatypes.Gln;
 import org.projecthusky.fhir.core.ch.annotation.ExpectsValidResource;
 import org.projecthusky.fhir.emed.ch.common.error.InvalidEmedContentException;
 import org.projecthusky.fhir.emed.ch.epr.model.emediplan.EMediplan;

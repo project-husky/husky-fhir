@@ -2,13 +2,16 @@ package org.projecthusky.fhir.emed.ch.common.enums;
 
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.projecthusky.common.enums.CodeSystems;
-import org.projecthusky.common.enums.LanguageCode;
-import org.projecthusky.common.enums.ValueSetEnumInterface;
+import org.hl7.fhir.r4.model.CodeableConcept;
+import org.hl7.fhir.r4.model.Coding;
+import org.projecthusky.fhir.core.ch.enums.CodeSystems;
+import org.projecthusky.fhir.core.ch.enums.LanguageCode;
+import org.projecthusky.fhir.core.ch.util.datatypes.Oids;
+import org.projecthusky.fhir.structures.utils.FhirValueSetEnumInterface;
 
 import java.util.Objects;
 
-public enum CommonLanguages implements ValueSetEnumInterface {
+public enum CommonLanguages implements FhirValueSetEnumInterface {
     // TODO
     ;
 
@@ -101,13 +104,7 @@ public enum CommonLanguages implements ValueSetEnumInterface {
         if (languageCode == null) {
             return this.displayNames[0];
         }
-        return switch (languageCode) {
-            case ENGLISH -> this.displayNames[1];
-            case GERMAN -> this.displayNames[2];
-            case FRENCH -> this.displayNames[3];
-            case ITALIAN -> this.displayNames[4];
-            default -> "TOTRANSLATE";
-        };
+        return LanguageCode.getDisplayNameForLanguageCode(languageCode, this.displayNames);
     }
 
     @Override
@@ -168,5 +165,57 @@ public enum CommonLanguages implements ValueSetEnumInterface {
             }
         }
         return false;
+    }
+
+    @Override
+	public @NonNull String getFhirSystem() {
+		if (this.getCodeSystemId().startsWith("http")) {
+            return this.getCodeSystemId();
+        }
+        return Oids.PREFIX_OID + this.getCodeSystemId();
+	}
+
+	@Override
+	public @NonNull Coding getCoding() {
+		return new Coding(this.getFhirSystem(),
+                this.getCodeValue(),
+                this.displayNames[0]);
+	}
+	
+	@Override
+    @NonNull
+    public CodeableConcept getCodeableConcept() {
+        return new CodeableConcept().setText(this.displayNames[0]).addCoding(this.getCoding());
+    }
+
+    /**
+     * Returns the enum value as a FHIR Coding, translated in the requested language.
+     */
+    @Override
+    @NonNull
+    public Coding getCoding(final LanguageCode languageCode) {
+        return new Coding(this.getFhirSystem(),
+                          this.getCodeValue(),
+                          this.getDisplayName(languageCode));
+    }
+
+    /**
+     * Returns the enum value as a FHIR CodeableConcept, translated in the requested language.
+     */
+    @Override
+    @NonNull
+    public CodeableConcept getCodeableConcept(final LanguageCode languageCode) {
+        return new CodeableConcept().setText(this.getDisplayName(languageCode)).addCoding(this.getCoding(languageCode));
+    }
+
+    /**
+     * Compares the enum value to the given FHIR Coding.
+     *
+     * @param coding The FHIR Coding to be compared.
+     * @return {@code true} if they have the same system and value, {@code false} otherwise.
+     */
+    @Override
+    public boolean isEqualTo(final Coding coding) {
+        return this.getFhirSystem().equals(coding.getSystem()) && this.getCodeValue().equals(coding.getCode());
     }
 }

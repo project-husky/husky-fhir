@@ -2,10 +2,10 @@ package org.projecthusky.fhir.emed.ch.epr.narrative.services;
 
 import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.Test;
-import org.projecthusky.common.enums.ValueSetEnumInterface;
 import org.projecthusky.fhir.emed.ch.epr.enums.RouteOfAdministrationAmbu;
 import org.projecthusky.fhir.emed.ch.epr.enums.TimingEventAmbu;
 import org.projecthusky.fhir.emed.ch.epr.narrative.enums.NarrativeLanguage;
+import org.projecthusky.fhir.structures.utils.FhirValueSetEnumInterface;
 
 import java.io.IOException;
 import java.util.stream.Stream;
@@ -27,11 +27,11 @@ class ValueSetEnumNarrativeForPatientServiceTest {
 
     @Test
     void testValueSetEnumNarrativeIfNonEmptyValues() {
-        final ValueSetEnumInterface[] valueSetEnum = Stream.of(
+        final FhirValueSetEnumInterface[] valueSetEnum = Stream.of(
                 RouteOfAdministrationAmbu.values(),
                 TimingEventAmbu.values())
                 .flatMap(Stream::of)
-                .toArray(ValueSetEnumInterface[]::new);
+                .toArray(FhirValueSetEnumInterface[]::new);
 
         for (final var enumm : valueSetEnum) {
             for (final var narrativeLanguage: NarrativeLanguage.values()) {

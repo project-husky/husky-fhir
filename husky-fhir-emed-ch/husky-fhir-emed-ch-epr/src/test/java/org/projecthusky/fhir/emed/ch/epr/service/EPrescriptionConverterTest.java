@@ -3,7 +3,7 @@ package org.projecthusky.fhir.emed.ch.epr.service;
 import ca.uhn.fhir.context.FhirContext;
 import org.hl7.fhir.r4.model.CodeableConcept;
 import org.junit.jupiter.api.Test;
-import org.projecthusky.common.enums.LanguageCode;
+import org.projecthusky.fhir.core.ch.enums.LanguageCode;
 import org.projecthusky.fhir.emed.ch.common.enums.EmedDocumentType;
 import org.projecthusky.fhir.emed.ch.epr.model.emediplan.CdTyp9;
 import org.projecthusky.fhir.emed.ch.epr.model.emediplan.MedicamentIdType;

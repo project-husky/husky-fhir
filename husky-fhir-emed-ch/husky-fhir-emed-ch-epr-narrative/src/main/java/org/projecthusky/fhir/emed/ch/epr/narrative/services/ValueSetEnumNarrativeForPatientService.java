@@ -11,8 +11,8 @@
 package org.projecthusky.fhir.emed.ch.epr.narrative.services;
 
 
-import org.projecthusky.common.enums.ValueSetEnumInterface;
 import org.projecthusky.fhir.emed.ch.epr.narrative.enums.NarrativeLanguage;
+import org.projecthusky.fhir.structures.utils.FhirValueSetEnumInterface;
 
 import java.io.IOException;
 import java.util.MissingResourceException;
@@ -63,7 +63,7 @@ public class ValueSetEnumNarrativeForPatientService {
      * @param language The narrative language.
      * @return the translated message.
      */
-    public String getMessage(final ValueSetEnumInterface enumm,
+    public String getMessage(final FhirValueSetEnumInterface enumm,
                              final NarrativeLanguage language) {
         try {
             return this.getProperties(language).getString(enumm.getValueSetName() + "." + enumm.name());

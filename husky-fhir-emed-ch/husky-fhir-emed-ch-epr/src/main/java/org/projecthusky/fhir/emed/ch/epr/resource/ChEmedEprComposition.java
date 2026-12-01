@@ -14,16 +14,15 @@ import ca.uhn.fhir.model.api.annotation.Block;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.hl7.fhir.instance.model.api.IBaseResource;
 import org.hl7.fhir.r4.model.*;
-import org.projecthusky.common.enums.EnumConstants;
-import org.projecthusky.common.enums.LanguageCode;
-import org.projecthusky.common.utils.datatypes.Uuids;
 import org.projecthusky.fhir.core.ch.annotation.ExpectsValidResource;
+import org.projecthusky.fhir.core.ch.enums.LanguageCode;
 import org.projecthusky.fhir.core.ch.resource.r4.ChCoreCompositionEpr;
 import org.projecthusky.fhir.core.ch.resource.r4.ChCorePatientEpr;
 import org.projecthusky.fhir.emed.ch.common.enums.CommonLanguages;
 import org.projecthusky.fhir.emed.ch.common.error.InvalidEmedContentException;
 import org.projecthusky.fhir.emed.ch.common.resource.ChEmedOrganization;
 import org.projecthusky.fhir.core.ch.util.FhirSystem;
+import org.projecthusky.fhir.core.ch.util.datatypes.Uuids;
 
 import java.time.Instant;
 import java.util.*;
@@ -198,11 +197,11 @@ public abstract class ChEmedEprComposition extends ChCoreCompositionEpr {
             section = this.addSection();
             section.getCode().addCoding(new Coding(FhirSystem.LOINC,
                                                    ORIGINAL_REPR_SECTION_CODE_VALUE, "Clinical presentation Document"));
-            if (EnumConstants.FRENCH_CODE.equals(this.getLanguage())) {
+            if (LanguageCode.FRENCH_CODE.equals(this.getLanguage())) {
                 section.setTitle("Représentation originale");
-            } else if (EnumConstants.GERMAN_CODE.equals(this.getLanguage())) {
+            } else if (LanguageCode.GERMAN_CODE.equals(this.getLanguage())) {
                 section.setTitle("Original Darstellung");
-            } else if (EnumConstants.ITALIAN_CODE.equals(this.getLanguage())) {
+            } else if (LanguageCode.ITALIAN_CODE.equals(this.getLanguage())) {
                 section.setTitle("Rappresentazione originale");
             } else {
                 section.setTitle("Original representation");
@@ -272,11 +271,11 @@ public abstract class ChEmedEprComposition extends ChCoreCompositionEpr {
             section = this.addSection();
             section.getCode().addCoding(new Coding(FhirSystem.LOINC,
                                                    ANNOTATION_SECTION_CODE_VALUE, "Annotation comment [Interpretation] Narrative"));
-            if (EnumConstants.FRENCH_CODE.equals(this.getLanguage())) {
+            if (LanguageCode.FRENCH_CODE.equals(this.getLanguage())) {
                 section.setTitle("Commentaire");
-            } else if (EnumConstants.GERMAN_CODE.equals(this.getLanguage())) {
+            } else if (LanguageCode.GERMAN_CODE.equals(this.getLanguage())) {
                 section.setTitle("Kommentar");
-            } else if (EnumConstants.ITALIAN_CODE.equals(this.getLanguage())) {
+            } else if (LanguageCode.ITALIAN_CODE.equals(this.getLanguage())) {
                 section.setTitle("Osservazione");
             } else {
                 section.setTitle("Comment");

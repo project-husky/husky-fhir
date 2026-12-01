@@ -12,7 +12,7 @@ package org.projecthusky.fhir.emed.ch.epr.enums;
 
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.projecthusky.common.enums.LanguageCode;
+import org.projecthusky.fhir.core.ch.enums.LanguageCode;
 
 import java.util.Objects;
 
@@ -67,12 +67,6 @@ public enum CompositionTitle {
         if (languageCode == null) {
             return this.displayNames[0];
         }
-        return switch (languageCode) {
-            case ENGLISH -> this.displayNames[0];
-            case GERMAN -> this.displayNames[1];
-            case FRENCH -> this.displayNames[2];
-            case ITALIAN -> this.displayNames[3];
-            default -> "TOTRANSLATE";
-        };
-    }
+        return LanguageCode.getDisplayNameForLanguageCode(languageCode, this.displayNames);
+    };
 }

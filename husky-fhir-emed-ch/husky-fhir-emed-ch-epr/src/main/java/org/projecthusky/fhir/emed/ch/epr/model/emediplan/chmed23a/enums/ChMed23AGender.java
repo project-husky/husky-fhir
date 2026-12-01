@@ -3,7 +3,7 @@ package org.projecthusky.fhir.emed.ch.epr.model.emediplan.chmed23a.enums;
 import com.fasterxml.jackson.annotation.JsonValue;
 import lombok.Getter;
 import org.checkerframework.checker.nullness.qual.NonNull;
-import org.projecthusky.common.enums.AdministrativeGender;
+import org.projecthusky.fhir.core.ch.enums.AdministrativeGender;
 import org.projecthusky.fhir.emed.ch.epr.model.emediplan.EMediplanGender;
 
 /**

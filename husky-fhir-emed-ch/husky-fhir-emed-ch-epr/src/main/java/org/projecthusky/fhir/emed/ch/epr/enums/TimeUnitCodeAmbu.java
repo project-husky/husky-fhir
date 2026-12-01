@@ -16,10 +16,9 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.hl7.fhir.r4.model.CodeableConcept;
 import org.hl7.fhir.r4.model.Coding;
-import org.projecthusky.common.enums.CodeSystems;
-import org.projecthusky.common.enums.LanguageCode;
-import org.projecthusky.common.enums.ValueSetEnumInterface;
-import org.projecthusky.common.utils.datatypes.Oids;
+import org.projecthusky.fhir.core.ch.enums.CodeSystems;
+import org.projecthusky.fhir.core.ch.enums.LanguageCode;
+import org.projecthusky.fhir.core.ch.util.datatypes.Oids;
 import org.projecthusky.fhir.structures.utils.FhirValueSetEnumInterface;
 
 /**
@@ -36,7 +35,7 @@ import org.projecthusky.fhir.structures.utils.FhirValueSetEnumInterface;
  * Status: DRAFT
  */
 @Generated(value = "org.projecthusky.codegenerator.ch.valuesets.UpdateValueSets", date = "2024-07-18")
-public enum TimeUnitCodeAmbu implements ValueSetEnumInterface, FhirValueSetEnumInterface {
+public enum TimeUnitCodeAmbu implements FhirValueSetEnumInterface {
 
     /**
      * EN: h.<br>
@@ -207,18 +206,7 @@ public enum TimeUnitCodeAmbu implements ValueSetEnumInterface, FhirValueSetEnumI
         if (languageCode == null) {
             return this.displayNames[0];
         }
-        return switch(languageCode) {
-            case ENGLISH ->
-                this.displayNames[1];
-            case GERMAN ->
-                this.displayNames[2];
-            case FRENCH ->
-                this.displayNames[3];
-            case ITALIAN ->
-                this.displayNames[4];
-            default ->
-                "TOTRANSLATE";
-        };
+        return LanguageCode.getDisplayNameForLanguageCode(languageCode, this.displayNames);
     }
 
     /**
