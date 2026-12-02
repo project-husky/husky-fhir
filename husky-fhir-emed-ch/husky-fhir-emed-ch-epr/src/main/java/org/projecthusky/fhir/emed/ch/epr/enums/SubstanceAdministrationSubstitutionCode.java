@@ -14,9 +14,8 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.hl7.fhir.r4.model.CodeableConcept;
 import org.hl7.fhir.r4.model.Coding;
-import org.projecthusky.common.enums.CodeSystems;
-import org.projecthusky.common.enums.LanguageCode;
-import org.projecthusky.common.enums.ValueSetEnumInterface;
+import org.projecthusky.fhir.core.ch.enums.CodeSystems;
+import org.projecthusky.fhir.core.ch.enums.LanguageCode;
 import org.projecthusky.fhir.structures.utils.FhirValueSetEnumInterface;
 
 import java.util.Objects;
@@ -26,7 +25,7 @@ import java.util.Objects;
  *
  * @author Quentin Ligier
  **/
-public enum SubstanceAdministrationSubstitutionCode implements ValueSetEnumInterface, FhirValueSetEnumInterface {
+public enum SubstanceAdministrationSubstitutionCode implements FhirValueSetEnumInterface {
 
     /**
      * EN: equivalent.<br> DE: Äquivalent.<br> FR: équivalent.<br> IT: equivalente.<br>
@@ -232,13 +231,7 @@ public enum SubstanceAdministrationSubstitutionCode implements ValueSetEnumInter
         if (languageCode == null) {
             return this.displayNames[0];
         }
-        return switch (languageCode) {
-            case ENGLISH -> this.displayNames[1];
-            case GERMAN -> this.displayNames[2];
-            case FRENCH -> this.displayNames[3];
-            case ITALIAN -> this.displayNames[4];
-            default -> "TOTRANSLATE";
-        };
+        return LanguageCode.getDisplayNameForLanguageCode(languageCode, this.displayNames);
     }
 
     /**
@@ -271,12 +264,12 @@ public enum SubstanceAdministrationSubstitutionCode implements ValueSetEnumInter
 
     @Override
     public Coding getCoding() {
-        return new Coding(this.codeSystem, this.code, this.getDisplayName());
+        return new Coding(this.codeSystem, this.code, this.getDisplayName(null));
     }
 
     @Override
     public CodeableConcept getCodeableConcept() {
-        return new CodeableConcept().setText(this.getDisplayName()).addCoding(this.getCoding());
+        return new CodeableConcept().setText(this.getDisplayName(null)).addCoding(this.getCoding());
     }
 
     /**

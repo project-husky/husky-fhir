@@ -10,9 +10,8 @@
  */
 package org.projecthusky.fhir.core.ch.util;
 
-import org.projecthusky.common.utils.datatypes.Oids;
-
-import static org.projecthusky.common.enums.CodeSystems.SWISS_VEKA_NR;
+import org.projecthusky.fhir.core.ch.enums.CodeSystems;
+import org.projecthusky.fhir.core.ch.util.datatypes.Oids;
 
 /**
  * Constants for the common FHIR systems.
@@ -30,20 +29,20 @@ public class FhirSystem {
     /**
      * ZSR-Nummer (de), numero RCC (fr, it)
      */
-    public static final String ZSR = "urn:oid:2.16.756.5.30.1.123.100.2.1.1";
+    public static final String ZSR = Oids.PREFIX_OID + CodeSystems.SWISS_ZSR.getCodeSystemId();
 
     /**
      * BUR-Nummer (de), numero REE (fr), numero RIS (it)
      */
-    public static final String BER = "urn:oid:2.16.756.5.45";
+    public static final String BER = Oids.PREFIX_OID + "2.16.756.5.45";
 
-    public static final String UIDB = "urn:oid:2.16.756.5.35";
+    public static final String UIDB = Oids.PREFIX_OID + "2.16.756.5.35";
 
-    public static final String GTIN = "urn:oid:2.51.1.1";
+    public static final String GTIN = Oids.PREFIX_OID + CodeSystems.GTIN.getCodeSystemId();
 
     public static final String ATC = "http://www.whocc.no/atc";
 
-    public static final String VEKA = Oids.PREFIX_OID + SWISS_VEKA_NR;
+    public static final String VEKA = Oids.PREFIX_OID + CodeSystems.SWISS_VEKA_NR.getCodeSystemId();
 
     /**
      * This class is not instantiable.

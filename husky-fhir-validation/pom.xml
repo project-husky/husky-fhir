@@ -43,6 +43,11 @@
 			<groupId>ca.uhn.hapi.fhir</groupId>
 			<artifactId>hapi-fhir-client</artifactId>
 		</dependency>
+		
+		<dependency>
+			<groupId>org.verapdf</groupId>
+			<artifactId>validation-model-jakarta</artifactId>
+		</dependency>
 
 		<!-- Tests (EPL 2.0) -->
 		<dependency>

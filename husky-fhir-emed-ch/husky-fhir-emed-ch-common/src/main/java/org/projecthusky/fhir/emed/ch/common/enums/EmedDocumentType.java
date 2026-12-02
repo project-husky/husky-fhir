@@ -10,11 +10,13 @@
  */
 package org.projecthusky.fhir.emed.ch.common.enums;
 
-import lombok.Getter;
+
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.projecthusky.communication.ch.enums.stable.ClassCode;
-import org.projecthusky.communication.ch.enums.stable.FormatCode;
-import org.projecthusky.communication.ch.enums.stable.TypeCode;
+//import org.projecthusky.communication.ch.enums.stable.ClassCode;
+//import org.projecthusky.communication.ch.enums.stable.FormatCode;
+//import org.projecthusky.communication.ch.enums.stable.TypeCode;
+
+import lombok.Getter;
 
 import java.util.Objects;
 
@@ -28,49 +30,49 @@ public enum EmedDocumentType {
 
     MTP(
             "MTP",
-            TypeCode.MEDICATION_TREATMENT_PLAN,
-            ClassCode.CARE_PLAN,
-            FormatCode.CH_EMED_MEDICATION_TREATMENT_PLAN_DOCUMENT,
+//            TypeCode.MEDICATION_TREATMENT_PLAN,
+//            ClassCode.CARE_PLAN,
+//            FormatCode.CH_EMED_MEDICATION_TREATMENT_PLAN_DOCUMENT,
             "http://fhir.ch/ig/ch-emed/StructureDefinition/ch-emed-document-medicationtreatmentplan",
             "http://fhir.ch/ig/ch-emed-epr/StructureDefinition/ch-emed-epr-document-medicationtreatmentplan"
     ),
     PRE(
             "PRE",
-            TypeCode.MEDICAL_PRESCRIPTION_RECORD,
-            ClassCode.PRESCRIPTION,
-            FormatCode.CH_EMED_MEDICATION_PRESCRIPTION_DOCUMENT,
+//            TypeCode.MEDICAL_PRESCRIPTION_RECORD,
+//            ClassCode.PRESCRIPTION,
+//            FormatCode.CH_EMED_MEDICATION_PRESCRIPTION_DOCUMENT,
             "http://fhir.ch/ig/ch-emed/StructureDefinition/ch-emed-document-medicationprescription",
             "http://fhir.ch/ig/ch-emed-epr/StructureDefinition/ch-emed-epr-document-medicationprescription"
     ),
     DIS(
             "DIS",
-            TypeCode.MEDICATION_DISPENSE,
-            ClassCode.EVENT_REPORT,
-            FormatCode.CH_EMED_MEDICATION_DISPENSE_DOCUMENT,
+//            TypeCode.MEDICATION_DISPENSE,
+//            ClassCode.EVENT_REPORT,
+//            FormatCode.CH_EMED_MEDICATION_DISPENSE_DOCUMENT,
             "http://fhir.ch/ig/ch-emed/StructureDefinition/ch-emed-document-medicationdispense",
             "http://fhir.ch/ig/ch-emed-epr/StructureDefinition/ch-emed-epr-document-medicationdispense"
     ),
     PADV(
             "PADV",
-            TypeCode.RECORD_ARTIFACT,
-            ClassCode.PRESCRIPTION,
-            FormatCode.CH_EMED_PHARMACEUTICAL_ADVICE_DOCUMENT,
+//            TypeCode.RECORD_ARTIFACT,
+//            ClassCode.PRESCRIPTION,
+//            FormatCode.CH_EMED_PHARMACEUTICAL_ADVICE_DOCUMENT,
             "http://fhir.ch/ig/ch-emed/StructureDefinition/ch-emed-document-pharmaceuticaladvice",
             "http://fhir.ch/ig/ch-emed-epr/StructureDefinition/ch-emed-epr-document-pharmaceuticaladvice"
     ),
     PML(
             "PML",
-            TypeCode.MEDICATION_LIST,
-            ClassCode.SUMMARY,
-            FormatCode.CH_EMED_MEDICATION_LIST_DOCUMENT,
+//            TypeCode.MEDICATION_LIST,
+//            ClassCode.SUMMARY,
+//            FormatCode.CH_EMED_MEDICATION_LIST_DOCUMENT,
             "http://fhir.ch/ig/ch-emed/StructureDefinition/ch-emed-document-medicationlist",
             "http://fhir.ch/ig/ch-emed-epr/StructureDefinition/ch-emed-epr-document-medicationlist"
     ),
     PMLC(
             "PMLC",
-            TypeCode.MEDICATION_CARD_DOCUMENT,
-            ClassCode.SUMMARY,
-            FormatCode.CH_EMED_MEDICATION_CARD_DOCUMENT,
+//            TypeCode.MEDICATION_CARD_DOCUMENT,
+//            ClassCode.SUMMARY,
+//            FormatCode.CH_EMED_MEDICATION_CARD_DOCUMENT,
             "http://fhir.ch/ig/ch-emed/StructureDefinition/ch-emed-document-medicationcard",
             "http://fhir.ch/ig/ch-emed-epr/StructureDefinition/ch-emed-epr-document-medicationcard"
     );
@@ -81,20 +83,20 @@ public enum EmedDocumentType {
      */
     private final String name;
 
-    /**
-     * The equivalent type code.
-     */
-    private final TypeCode typeCode;
-
-    /**
-     * The equivalent class code.
-     */
-    private final ClassCode classCode;
-
-    /**
-     * The format code in the IHE Format system (1.3.6.1.4.1.19376.1.2.3).
-     */
-    private final FormatCode formatCode;
+//    /**
+//     * The equivalent type code.
+//     */
+//    private final TypeCode typeCode;
+//
+//    /**
+//     * The equivalent class code.
+//     */
+//    private final ClassCode classCode;
+//
+//    /**
+//     * The format code in the IHE Format system (1.3.6.1.4.1.19376.1.2.3).
+//     */
+//    private final FormatCode formatCode;
 
     /**
      * The CH EMED FHIR profile URN.
@@ -107,15 +109,15 @@ public enum EmedDocumentType {
     private final String profileEpr;
 
     EmedDocumentType(final String name,
-                     final TypeCode typeCode,
-                     final ClassCode classCode,
-                     final FormatCode formatCode,
+//                     final TypeCode typeCode,
+//                     final ClassCode classCode,
+//                     final FormatCode formatCode,
                      final String profile,
                      final String profileEpr) {
         this.name = Objects.requireNonNull(name);
-        this.typeCode = Objects.requireNonNull(typeCode);
-        this.classCode = Objects.requireNonNull(classCode);
-        this.formatCode = Objects.requireNonNull(formatCode);
+//        this.typeCode = Objects.requireNonNull(typeCode);
+//        this.classCode = Objects.requireNonNull(classCode);
+//        this.formatCode = Objects.requireNonNull(formatCode);
         this.profile = Objects.requireNonNull(profile);
         this.profileEpr = Objects.requireNonNull(profileEpr);
     }
@@ -143,4 +145,6 @@ public enum EmedDocumentType {
         }
         return null;
     }
+    
+    
 }

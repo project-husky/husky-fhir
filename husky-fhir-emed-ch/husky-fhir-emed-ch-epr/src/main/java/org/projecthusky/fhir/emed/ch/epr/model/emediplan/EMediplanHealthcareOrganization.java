@@ -1,7 +1,7 @@
 package org.projecthusky.fhir.emed.ch.epr.model.emediplan;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.NotNull;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.hl7.fhir.r4.model.Address;
 import org.projecthusky.fhir.core.ch.annotation.ExpectsValidResource;

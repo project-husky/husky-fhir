@@ -21,12 +21,19 @@
 			<artifactId>husky-fhir-validation</artifactId>
 			<version>4.0.0-SNAPSHOT</version>
 		</dependency>
-
+		<dependency>
+			<groupId>jakarta.validation</groupId>
+			<artifactId>jakarta.validation-api</artifactId>
+    	</dependency>
 		<dependency>
 			<!-- The Checker Framework enhances Java's type system to make it
 			more powerful and useful. -->
 			<groupId>org.checkerframework</groupId>
 			<artifactId>checker-qual</artifactId> <!-- MIT -->
+		</dependency>
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
 		</dependency>
 
 		<!-- Tests (EPL 2.0) -->

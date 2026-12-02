@@ -11,7 +11,7 @@
 package org.projecthusky.fhir.emed.ch.epr.narrative.enums;
 
 import org.checkerframework.checker.nullness.qual.Nullable;
-import org.projecthusky.common.enums.LanguageCode;
+import org.projecthusky.fhir.core.ch.enums.LanguageCode;
 
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;

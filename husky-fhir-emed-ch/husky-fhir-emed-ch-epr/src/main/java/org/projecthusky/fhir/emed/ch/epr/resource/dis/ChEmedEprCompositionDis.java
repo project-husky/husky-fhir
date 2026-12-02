@@ -12,9 +12,8 @@ package org.projecthusky.fhir.emed.ch.epr.resource.dis;
 
 import ca.uhn.fhir.model.api.annotation.ResourceDef;
 import org.hl7.fhir.r4.model.*;
-import org.projecthusky.common.enums.EnumConstants;
-import org.projecthusky.common.enums.LanguageCode;
 import org.projecthusky.fhir.core.ch.annotation.ExpectsValidResource;
+import org.projecthusky.fhir.core.ch.enums.LanguageCode;
 import org.projecthusky.fhir.core.ch.resource.r4.ChCorePatientEpr;
 import org.projecthusky.fhir.emed.ch.common.error.InvalidEmedContentException;
 import org.projecthusky.fhir.core.ch.util.FhirSystem;
@@ -72,11 +71,11 @@ public class ChEmedEprCompositionDis extends ChEmedEprComposition {
             section.getCode().addCoding(new Coding(FhirSystem.LOINC,
                                                    DISPENSE_SECTION_CODE_VALUE,
                                                    "Medication dispensed.brief Document"));
-            if (EnumConstants.FRENCH_CODE.equals(this.getLanguage())) {
+            if (LanguageCode.FRENCH_CODE.equals(this.getLanguage())) {
                 section.setTitle("Dispensation d'un médicament");
-            } else if (EnumConstants.GERMAN_CODE.equals(this.getLanguage())) {
+            } else if (LanguageCode.GERMAN_CODE.equals(this.getLanguage())) {
                 section.setTitle("Abgabe eines Medikaments");
-            } else if (EnumConstants.ITALIAN_CODE.equals(this.getLanguage())) {
+            } else if (LanguageCode.ITALIAN_CODE.equals(this.getLanguage())) {
                 section.setTitle("Dispensazione di un medicamento");
             } else {
                 section.setTitle("Medication dispensed");
